@@ -1,3 +1,4 @@
+## Commands to Configure rsyslog Server
 ### Default Configuration Changes
 * ```hostname``` - Change's computer's name.
 * ```user add <username>``` - Create new user.
