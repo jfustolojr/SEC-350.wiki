@@ -7,7 +7,7 @@ Edit /etc/rsyslog.conf and uncomment:
 This is actually already done be default! No need to change anything yet!
 ### Web Server
 Edit /etc/rsyslog.conf and uncomment:
-* ```bash $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat```
+* ```$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat```
 ### Logging Server
 Edit /etc/rsyslog.conf and uncomment:
-* ```bash $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat```
+* ```$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat```
