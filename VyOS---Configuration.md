@@ -6,9 +6,8 @@ After configuring a section of the firewall, or whenever appropriate to save the
 * ```exit``` - It's good practice to exit from the configuration mode once work is complete or before stepping away. Testing is often performed after exiting.
 * 
 ### Default Configuration Changes
-* ```set system login user <username> authentication plaintext-password <password>```
-  * If you wish to set the user as an administrator, copy the command through ```<username>``` and add ```level admin```
-* ```set system host-name <hostname>```
+* ```set system login user <username> authentication plaintext-password <password>``` - Changes user's password (or makes a new user account if <username> isn't already a user).
+* ```set system host-name <hostname>``` - Change username.
 ### Configuring Interfaces
 For each interface you wish to configure perform the following:
 * If dhcp is enabled:
@@ -24,3 +23,14 @@ If you know how to set a manual route, this can be done using:
 * ```set protocols static route <*> next-hop <hop_address>```
 
 \* This can be either the address of the interface you wish to route or 0.0.0.0 for all interfaces. Don't forget to include the CIDR notation.
+### SSH
+* ```set service ssh listen-address 0.0.0.0``` - Turns on SSH and sets it to listen globally. Change 0.0.0.0 to specify an interface to listen on.
+
+On the client computer (rw01 for our lab), you need to create a public/private keypair to connect automatically instead of login:
+* ```ssh-keygen -t rsa``` - Generate the keypair
+* ```ssh-copy-id -i <public_key_location> <username>@<ip_address>``` - Connects to the vyos machine via <ip_address> and using one of the vyos' <username> as a login. Adds the public key to the vyos allowed keys.
+
+At this point, you should be able to connect to vyos without logging in.
+### Log Collection
+The following will collect login attempts and successes and send them to our logging server.
+* ```set system syslog host <ip_address> facility authpriv level info``` - The <ip_address> should be your logging server.
