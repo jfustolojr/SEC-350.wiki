@@ -19,3 +19,12 @@ Make the following configuration changes to the server's config files:
 In order to send system logs to the log server, we need to create a new config file under /etc/rsyslog.d/ with the following line:
 * ```user.notice @<server_ip>```
   * Then restart the service with ```systemctl restart rsyslog```
+
+To include the vyos' authpriv messages, add a second line using:
+* ```authpriv.* @<server_ip>```
+### Drop-in
+Under /etc/rsyslog.d, add the following file to create dynamic names for files as they come in:
+
+[SEC-350 Dynamic Naming Config File](https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf)
+
+This can be accomplished easier using ```wget``` while in the directory.
