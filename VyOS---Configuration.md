@@ -27,6 +27,13 @@ set nat source rule <number_rule> source address <address_pool_to_NAT>
 set nat source rule <number_rule> translation address masquerade
 ```
 Ensure the <number_rule> remains the same for each command (I used 10 for my lab) and commit and save.
+### DNS Service
+Enable the DNS service on vyos with the following:
+```bash
+set service dns forwarding listen-address <listener_ip>
+set service dns forwarding allow-from <allowed_subnet_ip>/<cidr>
+set service dns forwarding system
+```
 ### Manaual Routing
 If you know how to set a manual route, this can be done using:
 * ```set protocols static route <*> next-hop <hop_address>```
