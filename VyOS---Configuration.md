@@ -18,6 +18,15 @@ It is also good practice that, whenever applicable, a description is added to th
 * ```set interfaces ethernet <interface_name> description <description>```
 
 \* To find the hostname. Enter ```show interfaces``` after exiting configuration mode.
+### NAT Configuration
+To configure NAT translation for our segmented networks, use the following commands:
+```bash
+set nat source rule <number_rule> description <description>
+set nat source rule <number_rule> outbound-interface <wan_interface>
+set nat source rule <number_rule> source address <address_pool_to_NAT>
+set nat source rule <number_rule> translation address masquerade
+```
+Ensure the <number_rule> remains the same for each command (I used 10 for my lab) and commit and save.
 ### Manaual Routing
 If you know how to set a manual route, this can be done using:
 * ```set protocols static route <*> next-hop <hop_address>```
