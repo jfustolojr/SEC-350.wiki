@@ -17,5 +17,5 @@ Remember to create a firewall in both directions!
 5. ```set firewall name <firewall_name> rule <rule_no> descr <description>```
 ### Allow Established Connections Through Firewall
 While we may only want certain types of traffic to flow one way through the network, if the traffic utilizes TCP we will need to allow already-established connections back into the network to complete the 3-way handshake.
-* set firewall name <firewall_name> rule <rule_no> action accept
-* set firewall name <firewall_name> rule <rule_no> state established enable
+* ```set firewall name <firewall_name> rule <rule_no> action accept```
+* ```set firewall name <firewall_name> rule <rule_no> state established enable```
