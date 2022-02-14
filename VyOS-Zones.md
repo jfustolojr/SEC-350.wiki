@@ -1,5 +1,10 @@
 ## Configuring a VyOS Firewall Using Zone-Policy
 To configure a firewall with only desired ports open, it is good practice to create zones so that you can control the direction of traffic as well.
+### Prerequisite
+For our weekly labs, we needed to update our version of VyOS due to a logging issue. We updated both VyOS firewalls using version 1.4 on 02/03/2022:
+* ```add system image https://s3.amazonaws.com/s3-us.vyos.io/rolling/current/vyos-1.4-rolling-202202030910-amd64.iso```
+
+Afterwards, reboot each firewall
 ### Create a Zone on an Interface
 * ```set zone zone <zone_name> interface <interface>```
 ### Create a Virtual Firewall
