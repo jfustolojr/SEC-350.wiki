@@ -39,6 +39,12 @@ If you know how to set a manual route, this can be done using:
 * ```set protocols static route <*> next-hop <hop_address>```
 
 \* This can be either the address of the interface you wish to route or 0.0.0.0 for all interfaces. Don't forget to include the CIDR notation.
+### Routing with RIP
+First, ensure that undesired manual routes are removed. Then, follow the following commands:
+* ```set protocols rip interface <listen_interface>```
+* ```set protocols rip network <advertised_network_address>/<CIDR>```
+
+This will allow any IP coming from the listen_interface to route to the advertised_network.
 ### SSH
 * ```set service ssh listen-address 0.0.0.0``` - Turns on SSH and sets it to listen globally. Change 0.0.0.0 to specify an interface to listen on.
 
