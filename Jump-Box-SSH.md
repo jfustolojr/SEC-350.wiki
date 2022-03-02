@@ -16,3 +16,5 @@ Edit /etc/netplan/00-installer-config.yml. Under the interface you are configuri
       addresses:
         - <dns_ip>
     ```
+
+```type $env:USERPROFILE\.ssh\id_rsa.pub | ssh {IP-ADDRESS-OR-FQDN} "cat >> .ssh/authorized_keys"```
