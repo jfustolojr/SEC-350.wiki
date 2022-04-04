@@ -1,6 +1,6 @@
-## Creating a Certificate Authority
+# Creating a Certificate Authority
 In this lab we used a Rocky Linux distro. 
-### Rocky Linux setup
+## Rocky Linux setup
 * ```sudo nano /etc/sysconfig/network-scripts/ifcfg-eth*```
   * Set/change the following:
 ```bash
@@ -27,8 +27,8 @@ We also need to set a local firewall rule for secure ssh access:
   firewall-cmd --zone=public --permanent --remove-service=ssh
   ```
 * Don't forget to finalize this with ```sudo systemctl restart firewalld```
-### Network Firewall Config
+## Network Firewall Config
 For this lab we will also be using scp to transfer the certificate between systems. Allow port 22 to and from the CA temporarily to allow this transfer.
-### CA Config
+## CA Config
  
 
